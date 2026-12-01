@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{标题}}</title>
+<!--
+  人生投研 · 高密度私人财富投研专刊参考骨架（A4 打印）。
+  设计体系：深林绿 (#14453D) + 暖陶土红 (#C25638) + 哑光铜金 (#B88A3E) + 暖米白纸底 (#FAF8F4)；
+  三层字体：宋体粗体 (主标题与大数字) + 苹方/思源黑体 (正文与标签) + 等宽体 (编号与页码)。
+  支持两种使用方式：
+    1. 推荐：按显式 A4 页面（.sheet / .sheet.cover-sheet）搭配 .grp / .cols-3 / .card / .take 排高密度 11 页参考版式；
+    2. 兼容：继续支持旧版 .cover / .chapter / .group / .figs / .fig / .kpis / .takeaways / table.mini。
+  本模板为标准参考实现；若用户 memory.md 记录了定制版式或色彩偏好，可按需覆盖。
+-->
+<style>
+  :root {
+    --paper: #FAF8F4; --white: #FFFFFF; --ink: #161B1A; --body: #3D4745; --muted: #757E7B;
+    --pine: #14453D; --pine-mid: #215D53; --pine-soft: #E9F1EE;
+    --terra: #C25638; --terra-soft: #F9ECE8; --gold: #B88A3E; --gold-soft: #F7F0E2;
+    --petrol: #3E6B89; --plum: #6F5B8E; --rule: #DDD6C9; --rule-light: #EDE7DC;
+    --accent: var(--pine); --accent-soft: var(--pine-soft);
+    --positive: var(--pine); --negative: var(--terra); --secondary: var(--body);
+    --surface: var(--white); --canvas: var(--paper); --subtle: #F2EDE4;
+    --border: var(--rule); --line-soft: var(--rule-light); --radius: 2px;
+    --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", serif;
+    --font-sans: "PingFang SC", "Noto Sans CJK SC", "Source Han Sans CN", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "Maple Mono NF CN", "SF Mono", "Menlo", "PingFang SC", monospace;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #E5E0D8; }
+  body { font-family: var(--font-sans); color: var(--ink); font-size: 8.2pt; line-height: 1.48; background: #E5E0D8; }
+  .nw, .num { white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+  .pos { color: var(--pine); } .neg { color: var(--terra); } .gold { color: var(--gold); }
+
+  /* ==================== 显式 A4 页面框架 (.sheet) ==================== */
+  .sheet {
+    width: 210mm; height: 297mm; background: var(--white); position: relative;
+    display: flex; flex-direction: column; padding: 9mm 11mm 8.5mm;
+    break-after: page; page-break-after: always; overflow: hidden; margin: 0 auto;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .sheet.tinted { background: var(--paper); }
+
+  .masthead {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.4px solid var(--ink); padding-bottom: 1.4mm; margin-bottom: 3mm;
+    font-size: 7pt; letter-spacing: 0.08em; color: var(--muted);
+  }
+  .masthead .brand { font-weight: 700; color: var(--ink); letter-spacing: 0.11em; }
+  .masthead .sec { color: var(--pine); font-weight: 600; }
+  .masthead .code { font-family: var(--font-mono); font-size: 6.7pt; }
+
+  .sheet-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2.8mm; min-height: 0; }
+  .sheet-body.dense-4 { gap: 2.1mm; }
+
+  .sheet-foot {
+    margin-top: auto; padding-top: 1.6mm; border-top: 0.7px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 6.9pt; color: var(--muted);
+  }
+  .sheet-foot .pg { font-family: var(--font-mono); font-weight: 600; color: var(--ink); letter-spacing: 0.05em; }
+
+  /* ==================== 满版深林绿封面 (.cover-sheet) ==================== */
+  .sheet.cover-sheet { padding: 0; background: var(--paper); }
+  .cover-hero {
+    background: var(--pine); color: var(--paper); padding: 10.5mm 14mm 9.5mm;
+    position: relative; border-bottom: 3.5px solid var(--gold);
+  }
+  .cover-hero::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 68mm;
+    background: radial-gradient(circle at 80% 25%, rgba(184, 138, 62, 0.22), transparent 68%);
+    pointer-events: none;
+  }
+  .cover-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 3mm; border-bottom: 0.75px solid rgba(250, 248, 244, 0.22);
+    margin-bottom: 5.5mm; font-size: 7.6pt; letter-spacing: 0.14em; color: rgba(250, 248, 244, 0.78);
+  }
+  .cover-top .badge { font-family: var(--font-mono); color: #E7C686; font-weight: 600; letter-spacing: 0.08em; }
+  .cover-kicker { font-size: 8.2pt; letter-spacing: 0.16em; color: #E7C686; font-weight: 600; margin-bottom: 2.2mm; }
+  .cover-title { font-family: var(--font-serif); font-size: 26pt; font-weight: 900; line-height: 1.22; color: #FFFFFF; margin-bottom: 4mm; }
+  .cover-verdict { font-size: 10.4pt; line-height: 1.58; color: rgba(250, 248, 244, 0.92); border-left: 3px solid var(--gold); padding: 0.6mm 0 0.6mm 4mm; }
+  .cover-verdict strong { color: #FFFFFF; font-weight: 650; }
+  .cover-main { flex: 1 1 auto; padding: 6.2mm 14mm 6.5mm; display: flex; flex-direction: column; gap: 4.8mm; min-height: 0; }
+  .cover-ticker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--white); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .cover-ticker .tick { padding: 3.5mm 3.8mm 3.2mm; border-right: 0.75px solid var(--rule-light); }
+  .cover-ticker .tick:last-child { border-right: none; }
+  .cover-ticker .tick .lbl { font-size: 7.2pt; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.8mm; }
+  .cover-ticker .tick .val { font-family: var(--font-serif); font-size: 19pt; font-weight: 900; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 0.8mm; }
+  .cover-ticker .tick .val.accent { color: var(--pine); }
+  .cover-ticker .tick .sub { font-size: 7.2pt; color: var(--body); line-height: 1.35; }
+  .section-rule { display: flex; align-items: center; gap: 3mm; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; color: var(--pine); }
+  .section-rule::after { content: ""; flex: 1; height: 0.75px; background: var(--rule); }
+  .cover-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.8mm; flex: 1 1 auto; }
+  .cover-card { background: var(--white); border: 0.75px solid var(--rule); border-top: 2.5px solid var(--pine); padding: 3.6mm 4.4mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-card.terra { border-top-color: var(--terra); } .cover-card.gold { border-top-color: var(--gold); } .cover-card.petrol { border-top-color: var(--petrol); }
+  .cover-card .cc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.6mm; }
+  .cover-card .cc-tag { font-size: 7.2pt; font-weight: 700; letter-spacing: 0.1em; color: var(--pine); }
+  .cover-card.terra .cc-tag { color: var(--terra); } .cover-card.gold .cc-tag { color: var(--gold); } .cover-card.petrol .cc-tag { color: var(--petrol); }
+  .cover-card .cc-idx { font-family: var(--font-mono); font-size: 8.2pt; color: var(--rule); font-weight: 700; }
+  .cover-card h3 { font-family: var(--font-serif); font-size: 11.4pt; font-weight: 850; line-height: 1.3; color: var(--ink); margin-bottom: 1.8mm; }
+  .cover-card p { font-size: 8.1pt; line-height: 1.56; color: var(--body); }
+  .cover-card .cc-stat { margin-top: 2.5mm; padding-top: 1.8mm; border-top: 0.75px dashed var(--rule); font-size: 7.4pt; color: var(--muted); display: flex; justify-content: space-between; }
+  .cover-card .cc-stat b { color: var(--ink); font-weight: 650; }
+  .cover-toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; padding: 2.8mm 3.8mm; background: #F2EDE4; border-left: 2.5px solid var(--pine); font-size: 7.4pt; }
+  .cover-toc div b { display: block; font-family: var(--font-mono); font-size: 7pt; color: var(--pine); margin-bottom: 0.3mm; }
+  .cover-toc div span { color: var(--ink); font-weight: 550; }
+  .cover-foot { padding-top: 2.2mm; border-top: 0.75px solid var(--rule); display: flex; justify-content: space-between; font-size: 7.3pt; color: var(--muted); }
+
+  /* ==================== 章首、导语、KPI 与高密图组 ==================== */
+  .ch-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 3mm; padding-bottom: 1.8mm; border-bottom: 1.4px solid var(--ink); }
+  .ch-head.mid { margin-top: 1.5mm; padding-top: 2.2mm; border-top: 0.75px dashed var(--rule); }
+  .ch-kicker { font-family: var(--font-mono); font-size: 6.9pt; font-weight: 600; letter-spacing: 0.11em; color: var(--pine); margin-bottom: 0.6mm; }
+  .ch-head h1 { font-family: var(--font-serif); font-size: 14.5pt; font-weight: 900; line-height: 1.22; color: var(--ink); }
+  .ch-num { font-family: var(--font-serif); font-size: 22pt; font-weight: 900; line-height: 0.9; color: var(--rule); }
+
+  .lead-box { background: var(--paper); border-left: 3px solid var(--pine); padding: 2mm 3.2mm; font-size: 8.3pt; line-height: 1.48; color: var(--ink); }
+  .lead-box.terra { border-left-color: var(--terra); background: var(--terra-soft); }
+  .lead-box.gold { border-left-color: var(--gold); background: var(--gold-soft); }
+  .lead-box strong { font-weight: 700; }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); border-top: 1.2px solid var(--ink); border-bottom: 0.75px solid var(--rule); background: var(--white); }
+  .kpi-item { padding: 1.8mm 2.6mm; border-right: 0.75px solid var(--rule-light); min-width: 0; }
+  .kpi-item:last-child { border-right: none; }
+  .kpi-item .k-lbl { font-size: 6.9pt; color: var(--muted); margin-bottom: 0.3mm; }
+  .kpi-item .k-val { font-family: var(--font-serif); font-size: 13pt; font-weight: 900; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi-item .k-val.pos { color: var(--pine); } .kpi-item .k-val.neg { color: var(--terra); } .kpi-item .k-val.gold { color: var(--gold); }
+  .kpi-item .k-note { font-size: 6.8pt; color: var(--body); margin-top: 0.3mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .grp { display: flex; flex-direction: column; gap: 1.5mm; min-width: 0; }
+  .grp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+  .grp-head h3 { font-family: var(--font-serif); font-size: 10.2pt; font-weight: 850; color: var(--ink); line-height: 1.25; }
+  .grp-head .g-sub { font-size: 6.9pt; color: var(--pine); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+
+  .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6mm; }
+  .cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .cols-1 { display: grid; grid-template-columns: 1fr; }
+
+  .card { background: var(--paper); border: 0.65px solid var(--rule); border-top: 1.6px solid var(--pine); padding: 1.9mm 2.4mm 1.6mm; display: flex; flex-direction: column; min-width: 0; }
+  .card.terra { border-top-color: var(--terra); } .card.gold { border-top-color: var(--gold); } .card.neutral { border-top-color: var(--ink); background: var(--white); }
+  .c-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5mm; margin-bottom: 1mm; }
+  .c-title { font-size: 8.0pt; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .c-sub { font-size: 6.7pt; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+  .take { border-left: 2.4px solid var(--pine); padding: 0.4mm 0 0.4mm 2.8mm; font-size: 7.7pt; line-height: 1.46; color: var(--body); }
+  .take.terra { border-left-color: var(--terra); } .take.gold { border-left-color: var(--gold); }
+  .take b { color: var(--ink); font-weight: 650; }
+
+  table.ed-table, table.mini { width: 100%; border-collapse: collapse; font-size: 7.6pt; font-variant-numeric: tabular-nums; }
+  table.ed-table thead th, table.mini th { text-align: left; font-size: 6.9pt; font-weight: 700; color: var(--muted); border-top: 1.3px solid var(--ink); border-bottom: 0.9px solid var(--ink); padding: 1.2mm 1.8mm; white-space: nowrap; }
+  table.ed-table tbody td, table.mini td { padding: 1.15mm 1.8mm; border-bottom: 0.5px solid var(--rule-light); color: var(--body); line-height: 1.32; }
+  table.ed-table tbody tr.hi td { background: var(--pine-soft); color: var(--ink); font-weight: 650; }
+  table.ed-table th.r, table.ed-table td.r, table.mini th.r, table.mini td.r { text-align: right; white-space: nowrap; }
+  table.ed-table td.strong { color: var(--ink); font-weight: 650; }
+
+  /* ==================== 行动手册与里程碑色带 ==================== */
+  .playbook-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2mm; }
+  .play-card { background: var(--paper); border: 0.7px solid var(--rule); border-top: 2.4px solid var(--pine); padding: 3.2mm 3.8mm; display: flex; flex-direction: column; gap: 1.6mm; }
+  .play-card.terra { border-top-color: var(--terra); } .play-card.gold { border-top-color: var(--gold); } .play-card.petrol { border-top-color: var(--petrol); }
+  .play-head { display: flex; justify-content: space-between; align-items: center; }
+  .play-no { font-family: var(--font-mono); font-size: 7.2pt; font-weight: 700; color: var(--pine); letter-spacing: 0.06em; }
+  .play-card.terra .play-no { color: var(--terra); } .play-card.gold .play-no { color: var(--gold); } .play-card.petrol .play-no { color: var(--petrol); }
+  .play-impact { font-size: 7pt; font-weight: 700; padding: 0.4mm 1.8mm; background: var(--pine-soft); color: var(--pine); }
+  .play-card.terra .play-impact { background: var(--terra-soft); color: var(--terra); } .play-card.gold .play-impact { background: var(--gold-soft); color: #8A611C; } .play-card.petrol .play-impact { background: #E3EDF3; color: var(--petrol); }
+  .play-card h4 { font-family: var(--font-serif); font-size: 10.2pt; font-weight: 850; line-height: 1.28; color: var(--ink); }
+  .play-card p { font-size: 7.6pt; line-height: 1.48; color: var(--body); }
+  .play-meta { margin-top: auto; padding-top: 1.6mm; border-top: 0.7px dashed var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; font-size: 7pt; color: var(--body); }
+  .play-meta b { display: block; color: var(--muted); font-size: 6.5pt; letter-spacing: 0.05em; margin-bottom: 0.2mm; }
+
+  .horizon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.8px solid var(--pine); background: var(--white); border-bottom: 0.75px solid var(--rule); }
+  .h-step { padding: 2.6mm 3mm; border-right: 0.75px solid var(--rule-light); }
+  .h-step:last-child { border-right: none; background: var(--pine); color: var(--paper); }
+  .h-step .h-yr { font-family: var(--font-mono); font-size: 7.4pt; font-weight: 700; color: var(--pine); margin-bottom: 0.6mm; }
+  .h-step:last-child .h-yr { color: #E7C686; }
+  .h-step .h-val { font-family: var(--font-serif); font-size: 12pt; font-weight: 900; margin-bottom: 0.6mm; }
+  .h-step .h-desc { font-size: 7pt; line-height: 1.38; color: var(--body); }
+  .h-step:last-child .h-desc { color: rgba(250, 248, 244, 0.88); }
+
+  /* ==================== 兼容旧版流式 class ==================== */
+  .cover { break-after: page; min-height: 270mm; display: flex; flex-direction: column; gap: 5mm; padding: 11mm 12mm; background: var(--paper); }
+  .chapter { margin-top: 4mm; padding: 0 11mm; background: var(--white); }
+  .chapter.page { break-before: page; margin-top: 0; padding-top: 9mm; }
+  .chapter-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4mm; border-bottom: 1.5px solid var(--ink); padding-bottom: 2mm; margin-bottom: 3mm; }
+  .chapter-head .kicker { font-family: var(--font-mono); font-size: 7.2pt; color: var(--pine); letter-spacing: 0.1em; font-weight: 600; }
+  .chapter-head h2 { font-family: var(--font-serif); font-size: 15pt; font-weight: 900; line-height: 1.25; }
+  .chapter-head .no { font-family: var(--font-serif); font-size: 22pt; font-weight: 900; color: var(--rule); line-height: 1; }
+  .keep { break-inside: avoid; }
+  .lead { font-size: 9pt; font-weight: 600; color: var(--ink); background: var(--paper); border-left: 3px solid var(--pine); padding: 2.2mm 3.5mm; margin-bottom: 3mm; }
+  .kpis { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); border-top: 1.2px solid var(--ink); border-bottom: 0.75px solid var(--rule); margin: 0 0 3mm; break-inside: avoid; }
+  .kpi { padding: 2mm 2.8mm; border-right: 0.75px solid var(--rule-light); background: var(--white); min-width: 0; }
+  .kpi:last-child { border-right: none; }
+  .kpi > span { display: block; font-size: 7.2pt; color: var(--muted); }
+  .kpi b { display: block; font-family: var(--font-serif); font-size: 14pt; font-weight: 900; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi > small { display: block; font-size: 7pt; color: var(--body); }
+  .group { break-inside: avoid; margin: 0 0 3.2mm; }
+  .group > h3 { font-family: var(--font-serif); font-size: 10.5pt; font-weight: 850; margin: 0 0 1.8mm; }
+  .figs { display: grid; gap: 2.6mm; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+  .figs.cols-2 { --cols: 2; } .figs.cols-3 { --cols: 3; } .figs.cols-1 { --cols: 1; }
+  .fig { border: 0.65px solid var(--rule); border-top: 1.6px solid var(--pine); padding: 1.9mm 2.4mm 1.6mm; background: var(--paper); min-width: 0; break-inside: avoid; }
+  .fig h4 { font-size: 8.2pt; font-weight: 700; line-height: 1.3; margin-bottom: 1mm; }
+  .fig h4 em { font-style: normal; color: var(--muted); font-weight: 400; font-size: 7pt; margin-left: 1.2mm; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .insight { margin-top: 1.8mm; padding: 0.4mm 0 0.4mm 2.8mm; border-left: 2.4px solid var(--pine); color: var(--body); font-size: 7.9pt; }
+  .insight b { color: var(--ink); }
+  .takeaways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5mm; break-inside: avoid; }
+  .takeaways div { border: 0.75px solid var(--rule); border-top: 2.4px solid var(--pine); background: var(--white); padding: 3.2mm 4mm; font-size: 8.2pt; color: var(--body); }
+  .takeaways b { display: block; font-family: var(--font-serif); color: var(--ink); font-size: 10.5pt; margin-bottom: 1mm; }
+  .advice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .advice .card { border: 0.7px solid var(--rule); border-top: 2.4px solid var(--pine); padding: 3mm 3.6mm; break-inside: avoid; }
+</style>
+</head>
+<body>
+{{BODY}}
+</body>
+</html>

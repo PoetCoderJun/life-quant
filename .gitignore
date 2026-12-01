@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+ledger.xlsx
+memory.md
+life_lab_registry.json
+*.pdf
+*.png
