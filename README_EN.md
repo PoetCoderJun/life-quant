@@ -3,17 +3,9 @@
 </div>
 
 <p align="center">
-  <a href="https://life-quant-slides.vercel.app"><img src="https://img.shields.io/badge/Live_Keynote-20_Slide_MG_Deck-1B4332?style=flat-square" alt="Live Slides"/></a>
-  <a href="./README.md"><img src="https://img.shields.io/badge/中文-README-B8862D?style=flat-square" alt="Chinese"/></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-525C56?style=flat-square" alt="MIT"/></a>
-  <img src="https://img.shields.io/badge/Privacy-100%25_Local_First-C25638?style=flat-square" alt="Local First"/>
+  <b>Personal Agent Skill</b> &nbsp;·&nbsp; <b>Zero Manual Bookkeeping</b> &nbsp;·&nbsp; <b>Personal Finance Quant</b> &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://life-quant-slides.vercel.app">20-Slide Live Keynote</a> &nbsp;·&nbsp; <a href="./README.md">中文</a>
 </p>
-
-<br/>
-
-<div align="center">
-  <img src="./docs/showcase.png" alt="14-Page Personal Finance Quantitative Research PDF Showcase (Deeply Redacted)" width="100%"/>
-</div>
 
 ---
 
@@ -21,7 +13,15 @@
 
 We spend all day using AI to run quant research on the stock market — yet almost nobody has ever run systematic quant research on their own life.
 
-In the AI-native era, automated bookkeeping shouldn't be another subscription app; its natural form is an open-source **Agent Skill**. Once your AI Agent can read your cashflow and asset snapshots, **Life Quant** applies institutional-grade quantitative research to your personal ledger and delivers a publication-grade **A4 Quantitative Research PDF**.
+In the AI-native era, automated personal bookkeeping shouldn't be another subscription app; its natural form is an open-source **Agent Skill**. Once your AI Agent can read your cashflow and asset snapshots, **Life Quant** applies institutional-grade quantitative research to your personal ledger and delivers a publication-grade **14-page A4 Quantitative Research PDF**.
+
+<br/>
+
+<div align="center">
+  <img src="./docs/showcase.png" alt="8-Page Dense Showcase of the 14-Page Personal Finance Quantitative Research PDF (Deeply Redacted)" width="100%"/>
+</div>
+
+---
 
 ## 8 Analytical Dimensions
 
@@ -34,21 +34,26 @@ In the AI-native era, automated bookkeeping shouldn't be another subscription ap
 7. **Mid-Month Leading Signals & Momentum Check** — Early-month spend Rank IC warning signals and monthly spending autocorrelation (ACF).
 8. **Monte Carlo Probability & Extreme Stress Tests** — 2,000-path probability fan chart, 4×4 return × raise sensitivity matrix, walk-forward audit, and 6 extreme stress scenarios.
 
-## Architecture: Reference Scripts, Not Handcuffs
+---
 
-- **Skill (Markdown + Reference Scripts)**: Pre-built quant and editorial SVG chart scripts guarantee a high quality floor without locking out flexibility — your Agent adapts freely to every individual's ledger.
-- **Memory (`memory.md`, local-only)**: Stores personal conventions, aliases, and custom modules; always overrides defaults.
-- **Ledger (`ledger.xlsx`, local-only)**: Multi-source 5-sheet personal finance database. Zero personal data ever leaves your machine.
-- **Non-Prescriptive**: Surfaces objective signals and quantified levers without lecturing you on how to live.
+## How to Use
 
-## Quick Start (60 Seconds)
+Works in **Personal Agents** (`Grok Bot`, `Dots`, etc.) or **Work Agents** (`Codex`, `Antigravity`, `Claude`, `Cursor`, `Kimi`, etc.). No manual CLI setup needed — simply send this prompt to your Agent:
 
-```bash
-git clone https://github.com/PoetCoderJun/life-quant.git ~/.agents/skills/life-quant
-bash ~/.agents/skills/life-quant/scripts/check_deps.sh
+```text
+Please install https://github.com/PoetCoderJun/life-quant and tell me what information I should provide to run my personal finance quantitative research.
 ```
 
-Then drop your bank/Alipay/WeChat exports, authorized receipt emails, or asset screenshots into your AI Agent (Claude Code, Codex, OpenClaw, Antigravity, Cursor, Grok Bot, etc.) and ask it to run **Life Quant**.
+- **First-Time Setup**: Provide any available material (WeChat/Alipay/bank exports, authorized receipt emails, or asset screenshots/summary) and choose whether to include optional FIRE planning. Your Agent builds your local `ledger.xlsx` + `memory.md` and generates your full PDF report.
+- **Ongoing Updates**: Simply tell your Agent *"read my receipt emails to update this month's ledger"* or drop in a new statement/balance screenshot — it merges incrementally and produces the next edition automatically.
+
+---
+
+## Architecture
+
+<div align="center">
+  <img src="./docs/architecture.png" alt="Three-Layer Decoupled Architecture: Markdown + Reference Scripts + Local Memory" width="100%"/>
+</div>
 
 ## License
 
