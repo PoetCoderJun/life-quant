@@ -148,6 +148,16 @@
   .take.terra { border-left-color: var(--terra); } .take.gold { border-left-color: var(--gold); }
   .take b { color: var(--ink); font-weight: 650; }
 
+  .ed-note { margin-top: auto; background: #F5F1E8; border-top: 1.4px solid var(--pine); border-bottom: 0.75px solid var(--rule); padding: 2.8mm 3.8mm; display: flex; flex-direction: column; gap: 1.2mm; }
+  .ed-note.gold { border-top-color: var(--gold); } .ed-note.terra { border-top-color: var(--terra); }
+  .ed-note .en-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+  .ed-note .en-tag { font-family: var(--font-mono); font-size: 6.8pt; font-weight: 700; letter-spacing: 0.1em; color: var(--pine); text-transform: uppercase; }
+  .ed-note.gold .en-tag { color: #8A611C; } .ed-note.terra .en-tag { color: var(--terra); }
+  .ed-note h4 { font-family: var(--font-serif); font-size: 10.6pt; font-weight: 850; line-height: 1.28; color: var(--ink); }
+  .ed-note p { font-size: 7.9pt; line-height: 1.54; color: var(--body); }
+  .ed-note .en-quote { margin-top: 0.6mm; padding-top: 1.2mm; border-top: 0.65px dashed var(--rule); font-family: var(--font-serif); font-size: 8.6pt; font-weight: 700; color: var(--pine); line-height: 1.4; }
+  .ed-note.gold .en-quote { color: #7C5515; } .ed-note.terra .en-quote { color: var(--terra); }
+
   table.ed-table, table.mini { width: 100%; border-collapse: collapse; font-size: 7.6pt; font-variant-numeric: tabular-nums; }
   table.ed-table thead th, table.mini th { text-align: left; font-size: 6.9pt; font-weight: 700; color: var(--muted); border-top: 1.3px solid var(--ink); border-bottom: 0.9px solid var(--ink); padding: 1.2mm 1.8mm; white-space: nowrap; }
   table.ed-table tbody td, table.mini td { padding: 1.15mm 1.8mm; border-bottom: 0.5px solid var(--rule-light); color: var(--body); line-height: 1.32; }

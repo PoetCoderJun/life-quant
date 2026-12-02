@@ -29,7 +29,7 @@ description: >-
 2. **估账与合并**：将新增材料按 [references/bookkeeping.md](references/bookkeeping.md) 合并归类并更新 `ledger.xlsx` 与 `memory.md`（若仅出研报且账本已就绪，跳过此步）。
 3. **问与画像适配**：集中询问会影响结论的大额项；**仅在用户需要 FIRE 分析时**追问 FIRE 目标参数（不需要则直接跳过并在 `memory.md` 记为关闭）；同时结合账本特征，向用户提议 1–2 个贴合其画像的可插拔专题（或承接用户自提视角），确认后记入 `memory.md`。
 4. **分析与推算**：按 [references/analysis.md](references/analysis.md) 跑核心分析及已启用专题（商户按归一名聚合）；若启用 FIRE，用 `scripts/projection.js`（或 `memory.md` 定制方法）更新未来情景；同时按 [references/quant-lab.md](references/quant-lab.md) 调用 `scripts/quant.js` 与 `scripts/lab.js`：前半本核心章节自然融入胜率回撤、月中信号与（若启用 FIRE）概率区间等量化思维，后半本可独立展开 2–3 页深度量化专题（首次引入专业概念须配一句话白话释义）并产出 L3 交互实验台。
-5. **出研报与自检**：按 [references/report.md](references/report.md)（含 FIRE 默认 11 页核心骨架 + 2–3 页深度量化专题；跳过 FIRE 时自动省略 FIRE 章节，已定制按 `memory.md`），用 `scripts/charts-editorial.js` + `scripts/report-kit.js` + `assets/report-template.html` 生成 HTML，`scripts/render_pdf.sh` 导出 PDF，并完成禁写词扫描与逐页视觉核验。
+5. **出研报与自检**：按 [references/report.md](references/report.md)（含 FIRE 默认 11 页核心骨架 + 2–3 页深度量化专题；跳过 FIRE 时自动省略 FIRE 章节，已定制按 `memory.md`），用 `scripts/charts-editorial.js` + `scripts/report-kit.js`（含 `K.editorialNote` 填补单页留白、提供 MBTI 级人话翻译与故事感金句）+ `assets/report-template.html` 生成 HTML，`scripts/render_pdf.sh` 导出 PDF，并完成禁写词扫描与逐页视觉核验。
 6. **交付与汇报**：交付研报 PDF，如启用 L3 实验台则同步输出本地可离线打开的 `life_lab.html` 与快照注册表。聊天里仅汇报截至日期、两三个核心发现、待确认问题与可选专题，不复述明细。
 
 ## 按需加载参考

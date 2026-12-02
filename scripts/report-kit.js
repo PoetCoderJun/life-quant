@@ -52,6 +52,13 @@ const card = (title, sub, svg, tone = '') =>
 
 const take = (html, tone = '') => `<div class="take${tone ? ' ' + tone : ''}">${html}</div>`;
 
+const editorialNote = ({ tag = '投研人话翻译 · BEHAVIORAL NOTE', headline = '', body = '', quote = '', tone = '' }) =>
+  `<div class="ed-note${tone ? ' ' + tone : ''}"><div class="en-head"><span class="en-tag">${tag}</span></div>` +
+  (headline ? `<h4>${headline}</h4>` : '') +
+  (body ? `<p>${body}</p>` : '') +
+  (quote ? `<div class="en-quote">「${quote}」</div>` : '') +
+  `</div>`;
+
 const grp = ({ title = '', sub = '', cols = 3, cards = [], html = '', insight = '', tone = '' }) =>
   `<div class="grp">` +
   (title ? `<div class="grp-head"><h3>${title}</h3>${sub ? `<span class="g-sub">${sub}</span>` : ''}</div>` : '') +
@@ -102,6 +109,6 @@ function render(body, o = {}) {
 
 module.exports = {
   esc, nw, money, pct, d,
-  masthead, footer, sheet, chHead, leadBox, kpiStrip, card, take, grp, playCard, horizon,
+  masthead, footer, sheet, chHead, leadBox, kpiStrip, card, take, editorialNote, grp, playCard, horizon,
   kpis, takeaways, fig, figs, group, table, chapter, render, paras,
 };
