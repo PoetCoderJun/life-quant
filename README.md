@@ -1,7 +1,7 @@
 # Life Quant（人生投研）
 
 > **把人生当成一只主动管理基金来做量化投研。**  
-> An AI Agent Skill for Personal Finance Quantitative Research — multi-source ledger estimation, institutional-grade editorial A4 PDF monograph (with Two-Layer Quant Risk, Counterfactual Backtest, Monte Carlo & Stress Testing), offline interactive L3 Strategy Lab, and shareable vertical insight cards.
+> An AI Agent Skill for Personal Finance Quantitative Research — multi-source ledger estimation, institutional-grade editorial A4 PDF monograph (with Two-Layer Quant Risk, Counterfactual Backtest, Monte Carlo & Stress Testing), and an offline interactive L3 Strategy Lab.
 
 ---
 
@@ -19,8 +19,8 @@
 - 支持多币种折算、自动去重与冲正抵减、订阅与固定刚性支出识别。
 - `scripts/merchant.js` 自动清洗支付通道前缀与订单尾缀，并严格保护连续星号脱敏的个人姓名不被误合并。
 
-### 2. 前浅后深 · 双层量化投研专刊（14 页 A4 PDF）
-- **前半本（核心章节 01–04，通俗易懂）**：开支结构与月中节奏、收入台阶与来源集中度、储蓄防线与资金流向 Sankey、FIRE 财务自由路径与 12 因素敏感度龙卷风图——自然融入正结余胜率、历史净值回撤与概率区间视角。
+### 2. 前浅后深 · 双层量化投研专刊（A4 PDF）
+- **前半本（核心章节 01–04，通俗易懂）**：开支结构与月中节奏、收入台阶与来源集中度、储蓄防线与资金流向 Sankey，以及**可选的 FIRE 财务自由规划**（首轮询问用户是否需要测算什么时候能退休；不做则自动跳过）——自然融入正结余胜率、历史净值回撤与概率区间视角。
 - **后半本（Chapter 05 深度量化投研专题 · 3 页）**：
   - **风险审计与风格因子**：水下回撤曲线（Underwater Drawdown）、财务健康五维风格暴露（Factor Exposure）、全期净值增长归因桥。
   - **回测、消融与信号检验**：「如果当时」超额现金配置反事实回测（0%/3%/5%/7%）、多因素消融实验（Ablation Study）、月中领先信号 Spearman Rank IC 检验、月度消费滞后自相关（ACF）。
@@ -32,7 +32,7 @@
 
 ### 4. 克制边界与隐私原则
 - **只识别注意点与量化杠杆，不替用户发号施令**：客观摊清结构张力与边际弹性，具体消费与生活取舍完全由用户自主决定。
-- **严格隐私粒度**：个人私密生活规划仅保留在本地 `memory.md`，研报正文抽象为财务目标项；独立的竖屏分享洞察卡默认脱敏。
+- **严格隐私粒度**：个人私密生活规划仅保留在本地 `memory.md`，研报正文抽象为财务目标项。
 
 ---
 
@@ -44,11 +44,10 @@
 ├── agents/openai.yaml         # Agent 接口元数据
 ├── references/
 │   ├── bookkeeping.md         # 多源估账、账本结构与商户归一规范
-│   ├── analysis.md            # 核心五块分析与 FIRE 推算口径
+│   ├── analysis.md            # 核心分析与可选 FIRE 推算口径
 │   ├── quant-lab.md           # 双层量化架构、L2/L3 引擎与白话释义对照
 │   ├── report.md              # 研报禁写清单、可插拔模块与版式蓝图
-│   ├── charts.md              # 专刊级 SVG 图库使用文档
-│   └── share.md               # 竖屏洞察卡选题与脱敏规范
+│   └── charts.md              # 专刊级 SVG 图库使用文档
 ├── scripts/
 │   ├── quant.js               # L2/L3 量化引擎（回撤/五维画像/回测/MC/Rank IC/ACF/抗压/Walk-Forward）
 │   ├── lab.js                 # L3 交互式个人财务实验台与快照注册表生成器
@@ -57,8 +56,8 @@
 │   ├── report-kit.js          # A4 专刊排版组件库
 │   ├── book.js / merchant.js  # 账本读取与商户名归一
 │   ├── ledger_io.py           # Excel ledger.xlsx <-> JSON 读写
-│   └── render_pdf.sh / render_card.sh / check_deps.sh
-└── assets/                    # A4 研报与竖屏卡片 HTML/CSS 模板
+│   └── render_pdf.sh / check_deps.sh
+└── assets/                    # A4 研报 HTML/CSS 打印模板
 ```
 
 ---
@@ -73,7 +72,7 @@ git clone https://github.com/PoetCoderJun/life-quant.git ~/.agents/skills/life-q
 ```
 
 ### 环境依赖检查
-需要 Node.js、Python 3（`openpyxl` / `Pillow`）、Chrome/Chromium 与中文字体，可运行：
+需要 Node.js、Python 3（`openpyxl`）、Chrome/Chromium 与中文字体，可运行：
 
 ```bash
 bash ~/.agents/skills/life-quant/scripts/check_deps.sh

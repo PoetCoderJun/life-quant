@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 检查出研报 PDF 和洞察卡所需的运行环境。全部就绪退出 0；有缺失退出 1，并打印安装提示。
+# 检查出研报 PDF 所需的运行环境。全部就绪退出 0；有缺失退出 1，并打印安装提示。
 set -u
 ok=0
 fail() { echo "缺失：$1" >&2; echo "  $2" >&2; ok=1; }
@@ -14,9 +14,8 @@ if [ -n "$chrome" ]; then found "Chrome/Chromium ($chrome)"; else fail "Chrome �
 if command -v python3 >/dev/null 2>&1; then
   found "Python 3 ($(python3 -V 2>&1))"
   python3 -c "import openpyxl" 2>/dev/null && found "openpyxl" || fail "openpyxl" "pip install openpyxl  或  sudo apt-get install -y python3-openpyxl"
-  python3 -c "import PIL" 2>/dev/null && found "Pillow（合订洞察卡 PDF）" || echo "提示：合订洞察卡 PDF 需要 Pillow：pip install pillow" >&2
 else
-  fail "Python 3" "安装 Python 3，并 pip install openpyxl pillow"
+  fail "Python 3" "安装 Python 3，并 pip install openpyxl"
 fi
 
 if command -v node >/dev/null 2>&1; then found "Node.js ($(node -v))"; else fail "Node.js" "安装 Node.js（用于分析、图表和 HTML 拼装）"; fi
