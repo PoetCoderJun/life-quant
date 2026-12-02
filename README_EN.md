@@ -1,38 +1,45 @@
 <div align="center">
+  <img src="./docs/banner.png" alt="Life Quant · Quantitative Research for Your Own Life" width="100%"/>
+</div>
 
-# 📈 Life Quant
-
-### **We spend all day using AI to run quant research on the stock market — yet almost nobody has ever run systematic quant research on their own life.**
-
-<p>
-  <a href="https://life-quant-slides.vercel.app"><img src="https://img.shields.io/badge/Live_Keynote-20_Slide_MG_Deck-1B4332?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Slides"/></a>
-  <a href="./README.md"><img src="https://img.shields.io/badge/中文-README-B8862D?style=for-the-badge" alt="Chinese README"/></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"/></a>
-  <img src="https://img.shields.io/badge/Privacy-100%25_Local_First-C25638?style=for-the-badge" alt="Local First"/>
+<p align="center">
+  <a href="https://life-quant-slides.vercel.app"><img src="https://img.shields.io/badge/Live_Keynote-20_Slide_MG_Deck-1B4332?style=flat-square" alt="Live Slides"/></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/中文-README-B8862D?style=flat-square" alt="Chinese"/></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-525C56?style=flat-square" alt="MIT"/></a>
+  <img src="https://img.shields.io/badge/Privacy-100%25_Local_First-C25638?style=flat-square" alt="Local First"/>
 </p>
 
-<p>
-  <b>Zero Manual Bookkeeping</b> · <b>14-Page Two-Layer Quant PDF Monograph</b> · <b>Offline Interactive L3 Strategy Lab</b> · <b>Works with Any AI Agent</b>
-</p>
+<br/>
 
+<div align="center">
+  <img src="./docs/showcase.png" alt="14-Page Personal Finance Quantitative Research PDF Showcase (Deeply Redacted)" width="100%"/>
 </div>
 
 ---
 
 ## Why Life Quant?
 
-In the AI-native era, automated personal bookkeeping shouldn't be a paid SaaS app — its natural form is a lightweight open-source **Agent Skill**.  
-Going one giant step further: once your AI Agent can read your cashflow and asset snapshots, **why stop at pie charts when you can run institutional-grade quantitative research on your own life?**
+We spend all day using AI to run quant research on the stock market — yet almost nobody has ever run systematic quant research on their own life.
 
-- **Estimate, Don't Audit**: Drop in bank/Alipay/WeChat exports, authorized receipt emails, or simple asset screenshots. Tolerating 1% noise eliminates 100% of manual entry friction.
-- **Two-Layer Quant PDF Monograph (A4)**:
-  - *First half (accessible to anyone)*: spending structure, ticket-size butterfly chart, income steps & single-employer concentration, Sankey cashflow loop, and **optional FIRE planning** (asked in Turn 1 — skip cleanly if you don't want it).
-  - *Second half (3-page deep quant lab, with 1-sentence plain-language explanations on first mention)*: Underwater Drawdown, 5-Factor Exposure, Counterfactual Cash-Deployment Backtest, Multi-Factor Ablation, Leading Signal Spearman Rank IC, Consumption ACF, 2,000-path Monte Carlo Fan Chart, 4×4 Return × Raise Sensitivity Matrix, Walk-Forward Out-of-Sample Audit, and 6-Scenario Extreme Stress Tests.
-- **Offline Interactive L3 Strategy Lab (`life_lab.html`)**: Single-file zero-dependency browser app with live Monte Carlo sliders, side-by-side life scenario comparison, and period-over-period forecast vs. actual tracking.
-- **Reference Scripts, Not Handcuffs**: Built-in scripts (`quant.js`, `lab.js`, `projection.js`, `charts-editorial.js`) guarantee a high quality floor without locking out flexibility — your local `memory.md` always overrides defaults.
-- **Non-Prescriptive & Local-First**: Surfaces objective signals and quantified levers without lecturing you on how to live. Your ledger and memory never leave your machine.
+In the AI-native era, automated bookkeeping shouldn't be another subscription app; its natural form is an open-source **Agent Skill**. Once your AI Agent can read your cashflow and asset snapshots, **Life Quant** applies institutional-grade quantitative research to your personal ledger and delivers a publication-grade **A4 Quantitative Research PDF**.
 
----
+## 8 Analytical Dimensions
+
+1. **Spending Structure & Rhythm** — Monthly baseline vs. big-ticket pulses, normalized subscriptions, and ticket-size butterfly chart.
+2. **Income Steps & Concentration** — Salary progression, bonus pulses, and single-employer concentration risk.
+3. **Savings Defense & Cashflow Panorama** — Positive-surplus win rate, cash runway months, and full-period Sankey cashflow loop.
+4. **FIRE Planning (Optional)** — Asked in Turn 1 (skip cleanly if unwanted); combines geo-arbitrage, passion income, fixed-asset reserve, and a 12-factor tornado sensitivity chart.
+5. **Underwater Drawdown & 5-Factor Profile** — Historical net worth drawdown curve, 5-dimension risk exposure, and wealth attribution bridge.
+6. **Counterfactual Backtest & Multi-Factor Ablation** — Simulate historical cash deployment (0%/3%/5%/7%) and quantify savings drag from top pulse months vs. subscriptions.
+7. **Mid-Month Leading Signals & Momentum Check** — Early-month spend Rank IC warning signals and monthly spending autocorrelation (ACF).
+8. **Monte Carlo Probability & Extreme Stress Tests** — 2,000-path probability fan chart, 4×4 return × raise sensitivity matrix, walk-forward audit, and 6 extreme stress scenarios.
+
+## Architecture: Reference Scripts, Not Handcuffs
+
+- **Skill (Markdown + Reference Scripts)**: Pre-built quant and editorial SVG chart scripts guarantee a high quality floor without locking out flexibility — your Agent adapts freely to every individual's ledger.
+- **Memory (`memory.md`, local-only)**: Stores personal conventions, aliases, and custom modules; always overrides defaults.
+- **Ledger (`ledger.xlsx`, local-only)**: Multi-source 5-sheet personal finance database. Zero personal data ever leaves your machine.
+- **Non-Prescriptive**: Surfaces objective signals and quantified levers without lecturing you on how to live.
 
 ## Quick Start (60 Seconds)
 
@@ -41,10 +48,7 @@ git clone https://github.com/PoetCoderJun/life-quant.git ~/.agents/skills/life-q
 bash ~/.agents/skills/life-quant/scripts/check_deps.sh
 ```
 
-Then ask your AI Agent (Claude Code, Codex, OpenClaw, Antigravity, Cursor, Grok Bot, etc.):
-> *"Use life-quant to build my personal finance quant research report and interactive strategy lab."*
-
----
+Then drop your bank/Alipay/WeChat exports, authorized receipt emails, or asset screenshots into your AI Agent (Claude Code, Codex, OpenClaw, Antigravity, Cursor, Grok Bot, etc.) and ask it to run **Life Quant**.
 
 ## License
 

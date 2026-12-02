@@ -7,3 +7,4 @@ memory.md
 life_lab_registry.json
 *.pdf
 *.png
+!docs/*.png
