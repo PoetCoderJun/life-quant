@@ -11,9 +11,9 @@
 
 ## Why Life Quant?
 
-We spend all day using AI to run quant research on the stock market — yet almost nobody has ever run systematic quant research on their own life.
+**The whole world is using AI to run quant research on the stock market — yet almost nobody has ever run systematic quant research on their own life.**
 
-In the AI-native era, automated personal bookkeeping shouldn't be another subscription app; its natural form is an open-source **Agent Skill**. Once your AI Agent can read your cashflow and asset snapshots, **Life Quant** applies institutional-grade quantitative research to your personal ledger and delivers a publication-grade **14-page A4 Quantitative Research PDF**.
+Life Quant brings institutional-grade quantitative research to your personal ledger — zero manual bookkeeping, delivering a publication-grade **14-page A4 Quantitative Research PDF**.
 
 <br/>
 
