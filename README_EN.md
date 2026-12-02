@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/banner.png" alt="Life Quant · Quantitative Research for Your Own Life" width="100%"/>
+  <img src="./docs/banner_en.png" alt="Life Quant · Quantitative Research for Your Own Life" width="100%"/>
 </div>
 
 <p align="center">
@@ -18,7 +18,7 @@ Life Quant brings institutional-grade quantitative research to your personal led
 <br/>
 
 <div align="center">
-  <img src="./docs/showcase.png" alt="8-Page Dense Showcase of the 14-Page Personal Finance Quantitative Research PDF (Deeply Redacted)" width="100%"/>
+  <img src="./docs/showcase_en.png" alt="8-Page Dense Showcase of the 14-Page Personal Finance Quantitative Research PDF (Deeply Redacted)" width="100%"/>
 </div>
 
 ---
@@ -52,7 +52,7 @@ Please install https://github.com/PoetCoderJun/life-quant and tell me what infor
 ## Architecture
 
 <div align="center">
-  <img src="./docs/architecture.png" alt="Three-Layer Decoupled Architecture: Markdown + Reference Scripts + Local Memory" width="100%"/>
+  <img src="./docs/architecture_en.png" alt="Three-Layer Decoupled Architecture: Markdown + Reference Scripts + Local Memory" width="100%"/>
 </div>
 
 ## License
